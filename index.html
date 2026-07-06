@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>MUNDIAL SPORT — FIFA World Cup 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial Narrow', Arial, sans-serif; background: #fcfcfc; color: #111; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── HEADER ─── */
+    .header { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 3px solid #E2001A; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header-top { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 64px; }
+    .logo { font-size: 38px; font-weight: 900; letter-spacing: -2px; color: #111; font-style: italic; text-transform: uppercase; }
+    .logo span { color: #E2001A; }
+    .search-bar { display: flex; align-items: center; border: 2px solid #111; overflow: hidden; height: 36px; }
+    .search-bar input { border: none; outline: none; padding: 0 14px; font-size: 13px; width: 220px; font-family: inherit; }
+    .search-bar button { background: #111; color: #fff; border: none; padding: 0 14px; height: 36px; cursor: pointer; font-size: 14px; }
+    .header-nav { background: #111; }
+    .header-nav ul { display: flex; list-style: none; padding: 0 24px; }
+    .header-nav li a { display: block; padding: 10px 20px; color: #f0f0f0; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; transition: background .2s; }
+    .header-nav li a:hover, .header-nav li a.active { background: #E2001A; color: #fff; }
+    .live-dot { width: 7px; height: 7px; background: #E2001A; border-radius: 50%; display: inline-block; margin-right: 5px; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+    /* ─── LIVE SCORES TICKER ─── */
+    .ticker-wrap { background: #E2001A; color: #fff; overflow: hidden; white-space: nowrap; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+    .ticker-label { background: #111; color: #fff; font-size: 10px; font-weight: 900; letter-spacing: 2px; padding: 2px 12px; margin-left: 24px; margin-right: 12px; text-transform: uppercase; display: inline-block; border-radius: 2px; }
+    .ticker-content { display: inline-block; animation: ticker 25s linear infinite; padding-right: 50px; }
+    @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .ticker-item { display: inline-block; font-size: 13px; font-weight: 700; padding: 0 28px; letter-spacing: .5px; }
+    .ticker-item .score { font-size: 15px; font-weight: 900; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 3px; margin: 0 6px; }
+    .ticker-sep { opacity: .4; margin: 0 8px; }
+
+    /* ─── HERO SECTION ─── */
+    .hero { display: grid; grid-template-columns: 1fr 380px; gap: 24px; max-width: 1280px; margin: 28px auto; padding: 0 24px; }
+    .hero-main { position: relative; overflow: hidden; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.15); cursor: pointer; background: #111; }
+    .hero-main img { width: 100%; height: 530px; object-fit: cover; object-position: center 30%; display: block; transition: transform .5s ease; opacity: 0.9; }
+    .hero-main:hover img { transform: scale(1.02); opacity: 1; }
+    .hero-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,.95)); padding: 50px 32px 32px; }
+    .hero-tag { background: #E2001A; color: #fff; font-size: 10px; font-weight: 900; letter-spacing: 2px; padding: 4px 10px; text-transform: uppercase; display: inline-block; margin-bottom: 12px; border-radius: 2px; }
+    .hero-title { color: #fff; font-size: 34px; font-weight: 900; line-height: 1.1; text-transform: uppercase; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .hero-desc { color: rgba(255,255,255,.85); font-size: 14.5px; line-height: 1.6; max-width: 800px; }
+    .hero-meta { color: rgba(255,255,255,.55); font-size: 11px; margin-top: 14px; letter-spacing: .5px; text-transform: uppercase; }
+
+    /* Hero Sidebar */
+    .hero-sidebar { display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-heading { font-size: 12px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: #111; margin-bottom: 10px; border-left: 3px solid #E2001A; padding-left: 8px; }
+    .side-card { display: flex; gap: 14px; padding: 12px; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.2s; border: 1px solid #f0f0f0; }
+    .side-card:hover { transform: translateX(4px); border-color: #eee; }
+    .side-card img { width: 100px; height: 75px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+    .side-card-content { display: flex; flex-direction: column; justify-content: center; }
+    .side-tag { font-size: 9px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: #E2001A; margin-bottom: 4px; }
+    .side-title { font-size: 13px; font-weight: 800; line-height: 1.3; color: #111; text-transform: uppercase; }
+    .side-meta { font-size: 11px; color: #888; margin-top: 6px; }
+
+    /* ─── SECTION HEADERS ─── */
+    .section-header { display: flex; align-items: center; justify-content: space-between; max-width: 1280px; margin: 48px auto 20px; padding: 0 24px; }
+    .section-title-wrap { display: flex; align-items: center; gap: 12px; }
+    .section-badge { width: 4px; height: 24px; background: #E2001A; }
+    .section-header h2 { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #111; }
+    .see-all { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #111; border: 2px solid #111; padding: 6px 14px; border-radius: 3px; transition: all 0.2s; }
+    .see-all:hover { background: #111; color: #fff; }
+
+    /* ─── MATCH SCORES GRID ─── */
+    .scores-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .score-card { background: #fff; border-radius: 6px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,.04); border: 1px solid #eaeaea; position: relative; transition: transform 0.2s; }
+    .score-card:hover { transform: translateY(-2px); }
+    .score-status { font-size: 10px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: #28a745; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+    .score-status.live { color: #E2001A; }
+    .score-match { display: flex; flex-direction: column; gap: 10px; }
+    .score-row { display: flex; align-items: center; justify-content: space-between; }
+    .score-team { font-size: 15px; font-weight: 800; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+    .score-num { font-size: 22px; font-weight: 900; color: #111; }
+    .score-card-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f4f4f4; display: flex; justify-content: space-between; font-size: 11px; color: #888; }
+
+    /* ─── STANDINGS STRIP ─── */
+    .standings-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .group-card { background: #fff; border: 1px solid #eaeaea; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .group-header { background: #111; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 14px; display: flex; justify-content: space-between; }
+    .group-row { display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid #f5f5f5; font-size: 13px; transition: background 0.2s; }
+    .group-row:last-child { border-bottom: none; }
+    .group-row:hover { background: #fafafa; }
+    .group-pos { font-weight: 900; width: 16px; color: #999; font-size: 11px; }
+    .group-flag { margin: 0 8px; font-size: 15px; }
+    .group-name { flex: 1; font-weight: 700; text-transform: uppercase; color: #333; }
+    .group-pts { font-weight: 900; color: #111; width: 24px; text-align: right; }
+    .group-row.qualified .group-pos { color: #28a745; }
+    .group-row.qualified .group-name { font-weight: 800; color: #111; }
+
+    /* ─── LATEST NEWS GRID ─── */
+    .news-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .news-card { background: #fff; cursor: pointer; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.04); border: 1px solid #eaeaea; transition: all 0.3s ease; }
+    .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,.1); border-color: #ddd; }
+    .news-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .news-card-body { padding: 16px; }
+    .card-tag { font-size: 9px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 8px; display: inline-block; margin-bottom: 10px; border-radius: 2px; }
+    .tag-red { background: #E2001A; color: #fff; }
+    .tag-black { background: #111; color: #fff; }
+    .tag-outline { border: 1px solid #111; color: #111; font-weight: 900; }
+    .card-title { font-size: 15px; font-weight: 900; line-height: 1.3; text-transform: uppercase; margin-bottom: 8px; color: #111; }
+    .card-desc { font-size: 12.5px; color: #555; line-height: 1.5; }
+    .card-meta { font-size: 11px; color: #999; margin-top: 14px; border-top: 1px solid #f5f5f5; padding-top: 10px; }
+
+    /* ─── MEDIA GALLERY ─── */
+    .gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .gallery-item { position: relative; overflow: hidden; border-radius: 6px; cursor: pointer; height: 260px; background: #111; }
+    .gallery-item.large { height: 536px; grid-row: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s, opacity 0.3s; opacity: 0.85; }
+    .gallery-item:hover img { transform: scale(1.04); opacity: 1; }
+    .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.85)); padding: 24px; }
+    .gallery-tag { color: #E2001A; font-size: 10px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+    .gallery-title { color: #fff; font-size: 16px; font-weight: 800; text-transform: uppercase; line-height: 1.2; }
+    .gallery-item.large .gallery-title { font-size: 24px; }
+    .video-badge { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; font-size: 10px; font-weight: 900; border-radius: 3px; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
+    .video-badge::before { content: ''; display: inline-block; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 7px solid #E2001A; }
+
+    /* ─── TOP SCORERS ─── */
+    .scorers-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .scorer-row { display: flex; align-items: center; background: #fff; padding: 16px; border-radius: 6px; border: 1px solid #eaeaea; gap: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .scorer-rank { font-size: 32px; font-weight: 900; color: #ddd; width: 36px; text-align: center; }
+    .scorer-rank.top-one { color: #E2001A; }
+    .scorer-pic { width: 50px; height: 50px; background: #eee; border-radius: 50%; overflow: hidden; flex-shrink: 0; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+    .scorer-details { flex: 1; }
+    .scorer-name { font-size: 16px; font-weight: 900; text-transform: uppercase; color: #111; }
+    .scorer-team { font-size: 12px; color: #777; text-transform: uppercase; margin-top: 2px; font-weight: 700; }
+    .scorer-stats { text-align: right; }
+    .goals-num { font-size: 24px; font-weight: 900; color: #111; line-height: 1; }
+    .goals-label { font-size: 10px; color: #888; text-transform: uppercase; font-weight: 700; }
+    .goals-progress-bg { height: 4px; background: #f0f0f0; width: 100%; grid-column: span 5; margin-top: 8px; border-radius: 2px; overflow: hidden; }
+    .goals-progress-fill { height: 100%; background: #E2001A; border-radius: 2px; }
+
+    /* ─── FOOTER ─── */
+    .footer { background: #111; color: #fff; margin-top: 80px; padding: 48px 24px; border-top: 4px solid #E2001A; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-size: 24px; font-weight: 900; font-style: italic; }
+    .footer-logo span { color: #E2001A; }
+    .footer-copy { font-size: 12px; color: #666; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ─── RESPONSIVE DESIGN ─── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .scores-grid { grid-template-columns: repeat(2, 1fr); }
+      .standings-strip { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.large { height: 260px; grid-row: span 1; }
+      .scorers-container { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 640px) {
+      .header-top { padding: 0 16px; }
+      .logo { font-size: 28px; }
+      .search-bar { display: none; }
+      .header-nav ul { overflow-x: auto; white-space: nowrap; }
+      .hero { padding: 0 16px; }
+      .hero-main img { height: 360px; }
+      .hero-title { font-size: 24px; }
+      .news-grid { grid-template-columns: 1fr; padding: 0 16px; }
+      .scores-grid { grid-template-columns: 1fr; padding: 0 16px; }
+      .standings-strip { grid-template-columns: 1fr; padding: 0 16px; }
+      .gallery-grid { grid-template-columns: 1fr; padding: 0 16px; }
+      .section-header { padding: 0 16px; }
+      .scorers-container { padding: 0 16px; }
+      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div class="logo">MUNDIAL<span> SPORT</span></div>
+    <div class="search-bar">
+      <input placeholder="Search Teams, Players, News..." type="text"/>
+      <button>🔍</button>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <ul>
+      <li><a class="active" href="#">World Cup 2026</a></li>
+      <li><a href="#">Latest News</a></li>
+      <li><a href="#">Matches &amp; Scores</a></li>
+      <li><a href="#">Standings</a></li>
+      <li><a href="#">Top Scorers</a></li>
+      <li><a href="#">Video Highlights</a></li>
+      <li><a href="#"><span class="live-dot"></span>LIVE HUB</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="ticker-wrap">
+  <span class="ticker-label">⚡ LIVE SCORES</span>
+  <div class="ticker-content">
+    <span class="ticker-item">🇫🇷 FRA <span class="score">3 – 0</span> IRQ 🇮🇶 <span class="ticker-sep">|</span> FT</span>
+    <span class="ticker-item">🇦🇷 ARG <span class="score">2 – 0</span> AUT 🇦🇹 <span class="ticker-sep">|</span> FT</span>
+    <span class="ticker-item">🇵🇹 POR <span class="score">5 – 0</span> UZB 🇺🇿 <span class="ticker-sep">|</span> FT</span>
+    <span class="ticker-item">🇩🇪 GER <span class="score">2 – 1</span> CIV 🇨🇮 <span class="ticker-sep">|</span> FT</span>
+    <span class="ticker-item">🇪🇸 ESP <span class="score">4 – 0</span> KSA 🇸🇦 <span class="ticker-sep">|</span> FT</span>
+    <span class="ticker-item">🇳🇱 NED <span class="score">1 – 1</span> ENG 🇬🇧 <span class="ticker-sep">|</span> 76' Live</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-main">
+    <img alt="World Cup Match" loading="lazy" src="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750&amp;dpr=2"/>
+    <div class="hero-overlay">
+      <span class="hero-tag">⚡ MATCH REPORT</span>
+      <h1 class="hero-title">MBAPPÉ FIRES FRANCE TO GROUP I TOP SPOT WITH BRACE AGAINST IRAQ</h1>
+      <p class="hero-desc">Kylian Mbappé scored twice as France recorded a commanding 3-0 victory over Iraq in Philadelphia, topping Group I with a perfect six points. The forward has now netted four goals in two matches, opening up a gap in the Golden Boot race.</p>
+      <a href="#" style="display: block; margin-top: 15px; background: #E2001A; color: #fff; text-align: center; padding: 12px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 4px; border: 2px solid #fff;">
+        WATCH LIVE STREAM &amp; GET INSTANT UPDATES
+      </a>
+      <p class="hero-meta" style="margin-top: 15px;">By Romain Dubois · Philadelphia · June 24, 2026</p>
+    </div>
+  </div>
+
+  <aside class="hero-sidebar">
+    <div class="sidebar-heading">Trending Stories</div>
+    <div class="side-card">
+      <img alt="Messi" loading="lazy" src="https://images.pexels.com/photos/3621104/pexels-photo-3621104.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"/>
+      <div class="side-card-content">
+        <div class="side-tag">Analysis</div>
+        <div class="side-title">Messi breaks all-time World Cup record with 18 goals</div>
+        <div class="side-meta">2 hours ago</div>
+      </div>
+    </div>
+    <div class="side-card">
+      <img alt="Stadium" loading="lazy" src="https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"/>
+      <div class="side-card-content">
+        <div class="side-tag">Venues</div>
+        <div class="side-title">Los Angeles Stadium prepares for historic World Cup Final</div>
+        <div class="side-meta">4 hours ago</div>
+      </div>
+    </div>
+    <div class="side-card">
+      <img alt="Fans" loading="lazy" src="https://images.pexels.com/photos/2570139/pexels-photo-2570139.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"/>
+      <div class="side-card-content">
+        <div class="side-tag">Atmosphere</div>
+        <div class="side-title">Fans take over Broadway: New York turns into football carnival</div>
+        <div class="side-meta">5 hours ago</div>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<div class="section-header">
+  <div class="section-title-wrap">
+    <div class="section-badge"></div>
+    <h2>Latest Match Results</h2>
+  </div>
+  <a class="see-all" href="#">All Fixtures →</a>
+</div>
+
+<div class="scores-grid">
+  <div class="score-card">
+    <div class="score-status">FT · Group I</div>
+    <div class="score-match">
+      <div class="score-row"><div class="score-team">🇫🇷 FRA France</div><div class="score-num">3</div></div>
+      <div class="score-row"><div class="score-team">🇮🇶 IRQ Iraq</div><div class="score-num">0</div></div>
+    </div>
+    <div class="score-card-footer"><span>Philadelphia</span><strong>Group I Leader</strong></div>
+  </div>
+  <div class="score-card">
+    <div class="score-status">FT · Group J</div>
+    <div class="score-match">
+      <div class="score-row"><div class="score-team">🇦🇷 ARG Argentina</div><div class="score-num">2</div></div>
+      <div class="score-row"><div class="score-team">🇦🇹 AUT Austria</div><div class="score-num">0</div></div>
+    </div>
+    <div class="score-card-footer"><span>Dallas</span><strong>Qualified</strong></div>
+  </div>
+  <div class="score-card">
+    <div class="score-status">FT · Group K</div>
+    <div class="score-match">
+      <div class="score-row"><div class="score-team">🇵🇹 POR Portugal</div><div class="score-num">5</div></div>
+      <div class="score-row"><div class="score-team">🇺🇿 UZB Uzbekistan</div><div class="score-num">0</div></div>
+    </div>
+    <div class="score-card-footer"><span>Boston</span><strong>Ronaldo Hat-trick</strong></div>
+  </div>
+</div>
+
+<div class="section-header">
+  <div class="section-title-wrap">
+    <div class="section-badge"></div>
+    <h2>Group Standings</h2>
+  </div>
+  <a class="see-all" href="#">Full Tables →</a>
+</div>
+
+<div class="standings-strip">
+  <div class="group-card">
+    <div class="group-header"><span>Group A</span> <span>PTS</span></div>
+    <div class="group-row qualified"><span class="group-pos">1</span><span class="group-flag">🇺🇸</span><span class="group-name">USA</span><span class="group-pts">6</span></div>
+    <div class="group-row qualified"><span class="group-pos">2</span><span class="group-flag">🇨🇴</span><span class="group-name">COL</span><span class="group-pts">4</span></div>
+    <div class="group-row"><span class="group-pos">3</span><span class="group-flag">🇮🇷</span><span class="group-name">IRN</span><span class="group-pts">1</span></div>
+    <div class="group-row"><span class="group-pos">4</span><span class="group-flag">🇯🇲</span><span class="group-name">JAM</span><span class="group-pts">0</span></div>
+  </div>
+  <div class="group-card">
+    <div class="group-header"><span>Group B</span> <span>PTS</span></div>
+    <div class="group-row qualified"><span class="group-pos">1</span><span class="group-flag">🇨🇦</span><span class="group-name">CAN</span><span class="group-pts">6</span></div>
+    <div class="group-row qualified"><span class="group-pos">2</span><span class="group-flag">🇪🇸</span><span class="group-name">ESP</span><span class="group-pts">3</span></div>
+    <div class="group-row"><span class="group-pos">3</span><span class="group-flag">🇴🇲</span><span class="group-name">OMA</span><span class="group-pts">3</span></div>
+    <div class="group-row"><span class="group-pos">4</span><span class="group-flag">🇱🇺</span><span class="group-name">LUX</span><span class="group-pts">0</span></div>
+  </div>
+  <div class="group-card">
+    <div class="group-header"><span>Group C</span> <span>PTS</span></div>
+    <div class="group-row qualified"><span class="group-pos">1</span><span class="group-flag">🇭🇷</span><span class="group-name">CRO</span><span class="group-pts">4</span></div>
+    <div class="group-row qualified"><span class="group-pos">2</span><span class="group-flag">🇲🇽</span><span class="group-name">MEX</span><span class="group-pts">4</span></div>
+    <div class="group-row"><span class="group-pos">3</span><span class="group-flag">🇮🇪</span><span class="group-name">IRL</span><span class="group-pts">2</span></div>
+    <div class="group-row"><span class="group-pos">4</span><span class="group-flag">🇰🇷</span><span class="group-name">KOR</span><span class="group-pts">0</span></div>
+  </div>
+  <div class="group-card">
+    <div class="group-header"><span>Group D</span> <span>PTS</span></div>
+    <div class="group-row qualified"><span class="group-pos">1</span><span class="group-flag">🇧🇷</span><span class="group-name">BRA</span><span class="group-pts">6</span></div>
+    <div class="group-row qualified"><span class="group-pos">2</span><span class="group-flag">🇮🇹</span><span class="group-name">ITA</span><span class="group-pts">3</span></div>
+    <div class="group-row"><span class="group-pos">3</span><span class="group-flag">🇲🇦</span><span class="group-name">MAR</span><span class="group-pts">3</span></div>
+    <div class="group-row"><span class="group-pos">4</span><span class="group-flag">🇳🇿</span><span class="group-name">NZL</span><span class="group-pts">0</span></div>
+  </div>
+</div>
+
+<div class="section-header">
+  <div class="section-title-wrap">
+    <div class="section-badge"></div>
+    <h2>Latest News</h2>
+  </div>
+  <a class="see-all" href="#">More News →</a>
+</div>
+
+<div class="news-grid">
+  <article class="news-card">
+    <img alt="Ronaldo" loading="lazy" src="https://images.pexels.com/photos/8224498/pexels-photo-8224498.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+    <div class="news-card-body">
+      <span class="card-tag tag-red">Breaking</span>
+      <h3 class="card-title">Ronaldo surpasses Eusebio as Portugal's Top Scorer</h3>
+      <p class="card-desc">Cristiano Ronaldo netted twice against Uzbekistan, marking his 10th historic goal in World Cup campaigns.</p>
+      <p class="card-meta">June 24, 2026</p>
+    </div>
+  </article>
+  <article class="news-card">
+    <img alt="Match Action" loading="lazy" src="https://images.pexels.com/photos/209977/pexels-photo-209977.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+    <div class="news-card-body">
+      <span class="card-tag tag-black">Group B</span>
+      <h3 class="card-title">Canada crush Qatar 6-0 in Historic Statement Win</h3>
+      <p class="card-desc">Jonathan David converts an outstanding hat-trick to push Canada into the Round of 32.</p>
+      <p class="card-meta">June 23, 2026</p>
+    </div>
+  </article>
+  <article class="news-card">
+    <img alt="Training" loading="lazy" src="https://images.pexels.com/photos/39562/the-ball-stadion-football-the-pitch-39562.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+    <div class="news-card-body">
+      <span class="card-tag tag-outline">Injury Update</span>
+      <h3 class="card-title">England sweat over Kane's fitness ahead of knockouts</h3>
+      <p class="card-desc">The captain picked up a minor ankle knock during the second half against the Netherlands.</p>
+      <p class="card-meta">June 23, 2026</p>
+    </div>
+  </article>
+  <article class="news-card">
+    <img alt="Tactics" loading="lazy" src="https://images.pexels.com/photos/270154/pexels-photo-270154.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+    <div class="news-card-body">
+      <span class="card-tag tag-black">Tactics</span>
+      <h3 class="card-title">How Scaloni redesigned Argentina's Midfield Core</h3>
+      <p class="card-desc">An in-depth tactical look at how the Albiceleste neutralised Austria's high-pressing squad.</p>
+      <p class="card-meta">June 22, 2026</p>
+    </div>
+  </article>
+</div>
+
+<div class="section-header">
+  <div class="section-title-wrap">
+    <div class="section-badge"></div>
+    <h2>Golden Boot Standings</h2>
+  </div>
+  <a class="see-all" href="#">Full List →</a>
+</div>
+
+<div class="scorers-container">
+  <div class="scorer-row">
+    <div class="scorer-rank top-one">1</div>
+    <div class="scorer-pic">🇫🇷</div>
+    <div class="scorer-details">
+      <div class="scorer-name">Kylian Mbappé</div>
+      <div class="scorer-team">France</div>
+    </div>
+    <div class="scorer-stats">
+      <div class="goals-num">4</div>
+      <div class="goals-label">Goals</div>
+    </div>
+    <div class="goals-progress-bg"><div class="goals-progress-fill" style="width: 100%;"></div></div>
+  </div>
+  <div class="scorer-row">
+    <div class="scorer-rank">2</div>
+    <div class="scorer-pic">🇨🇦</div>
+    <div class="scorer-details">
+      <div class="scorer-name">Jonathan David</div>
+      <div class="scorer-team">Canada</div>
+    </div>
+    <div class="scorer-stats">
+      <div class="goals-num">3</div>
+      <div class="goals-label">Goals</div>
+    </div>
+    <div class="goals-progress-bg"><div class="goals-progress-fill" style="width: 75%;"></div></div>
+  </div>
+  <div class="scorer-row">
+    <div class="scorer-rank">3</div>
+    <div class="scorer-pic">🇵🇹</div>
+    <div class="scorer-details">
+      <div class="scorer-name">Cristiano Ronaldo</div>
+      <div class="scorer-team">Portugal</div>
+    </div>
+    <div class="scorer-stats">
+      <div class="goals-num">3</div>
+      <div class="goals-label">Goals</div>
+    </div>
+    <div class="goals-progress-bg"><div class="goals-progress-fill" style="width: 75%;"></div></div>
+  </div>
+  <div class="scorer-row">
+    <div class="scorer-rank">4</div>
+    <div class="scorer-pic">🇦🇷</div>
+    <div class="scorer-details">
+      <div class="scorer-name">Lionel Messi</div>
+      <div class="scorer-team">Argentina</div>
+    </div>
+    <div class="scorer-stats">
+      <div class="goals-num">2</div>
+      <div class="goals-label">Goals</div>
+    </div>
+    <div class="goals-progress-bg"><div class="goals-progress-fill" style="width: 50%;"></div></div>
+  </div>
+</div>
+
+<div class="section-header">
+  <div class="section-title-wrap">
+    <div class="section-badge"></div>
+    <h2>Match Highlights &amp; Media</h2>
+  </div>
+  <a class="see-all" href="#">Mundial TV →</a>
+</div>
+
+<div class="gallery-grid">
+  <div class="gallery-item large">
+    <span class="video-badge">04:15 HD</span>
+    <img alt="Big match video" loading="lazy" src="https://images.pexels.com/photos/3755440/pexels-photo-3755440.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+    <div class="gallery-overlay">
+      <div class="gallery-tag">Highlights</div>
+      <div class="gallery-title">France vs Iraq [3-0] Match Highlights &amp; All Goals — Group Stage</div>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <span class="video-badge">02:40</span>
+    <img alt="Video 2" loading="lazy" src="https://images.pexels.com/photos/269948/pexels-photo-269948.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+    <div class="gallery-overlay">
+      <div class="gallery-tag">Interviews</div>
+      <div class="gallery-title">Scaloni post-match: &ldquo;We are keeping our feet on the ground&rdquo;</div>
+    </div>
+  </div>
+  <div class="gallery-item">
+    <span class="video-badge">01:50</span>
+    <img alt="Video 3" loading="lazy" src="https://images.pexels.com/photos/2255441/pexels-photo-2255441.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+    <div class="gallery-overlay">
+      <div class="gallery-tag">Fan Zone</div>
+      <div class="gallery-title">Incredible fan celebrations in Mexico City after dramatic draw</div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="logo" style="color: #fff;">MUNDIAL<span> SPORT</span></div>
+    <div class="footer-copy">© 2026 Mundial Sport Group. Live Real-Time FIFA World Cup Hub.</div>
+  </div>
+</footer>
+
+</body>
+</html>
